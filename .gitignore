@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+data/processed/*
+!data/processed/.gitkeep
+aqi.csv
+data/raw/aqi.csv
+.DS_Store
+Thumbs.db

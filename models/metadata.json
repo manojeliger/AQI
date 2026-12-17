@@ -1,0 +1,557 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-03T17:25:20.529940+00:00",
+  "framework": "PyTorch",
+  "architecture": "AQINeuralNet (Entity Embeddings + MLP)",
+  "num_features": 19,
+  "numeric_features": [
+    "number_of_monitoring_stations",
+    "year",
+    "month",
+    "day",
+    "day_of_week",
+    "day_of_year",
+    "month_sin",
+    "month_cos",
+    "dow_sin",
+    "dow_cos",
+    "num_prominent_pollutants",
+    "pollutant_CO",
+    "pollutant_NH3",
+    "pollutant_NO2",
+    "pollutant_O3",
+    "pollutant_PM10",
+    "pollutant_PM2.5",
+    "pollutant_SO2",
+    "pollutant_SO3"
+  ],
+  "categorical_features": [
+    "state",
+    "area"
+  ],
+  "pollutant_tokens": [
+    "CO",
+    "NH3",
+    "NO2",
+    "O3",
+    "PM10",
+    "PM2.5",
+    "SO2",
+    "SO3"
+  ],
+  "cat_cardinalities": [
+    32,
+    281
+  ],
+  "emb_dims": [
+    8,
+    24
+  ],
+  "hidden_dims": [
+    256,
+    128,
+    64
+  ],
+  "dropout": 0.2,
+  "states": [
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chandigarh",
+    "Chhattisgarh",
+    "Delhi",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jammu and Kashmir",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Puducherry",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+  ],
+  "state_to_areas": {
+    "Andhra Pradesh": [
+      "Amaravati",
+      "Anantapur",
+      "Chittoor",
+      "Kadapa",
+      "Rajamahendravaram",
+      "Tirupati",
+      "Vijayawada",
+      "Visakhapatnam"
+    ],
+    "Arunachal Pradesh": [
+      "Naharlagun"
+    ],
+    "Assam": [
+      "Byrnihat",
+      "Guwahati",
+      "Nagaon",
+      "Nalbari",
+      "Silchar",
+      "Sivasagar"
+    ],
+    "Bihar": [
+      "Araria",
+      "Arrah",
+      "Aurangabad",
+      "Begusarai",
+      "Bettiah",
+      "Bhagalpur",
+      "Bihar Sharif",
+      "Buxar",
+      "Chhapra",
+      "Darbhanga",
+      "Gaya",
+      "Hajipur",
+      "Katihar",
+      "Kishanganj",
+      "Manguraha",
+      "Motihari",
+      "Munger",
+      "Muzaffarpur",
+      "Patna",
+      "Purnia",
+      "Rajgir",
+      "Saharsa",
+      "Samastipur",
+      "Sasaram",
+      "Siwan"
+    ],
+    "Chandigarh": [
+      "Chandigarh"
+    ],
+    "Chhattisgarh": [
+      "Bhilai",
+      "Bilaspur",
+      "Chhal",
+      "Korba",
+      "Kunjemura",
+      "Milupara",
+      "Raipur",
+      "Tumidih"
+    ],
+    "Delhi": [
+      "Delhi"
+    ],
+    "Gujarat": [
+      "Ahmedabad",
+      "Ankleshwar",
+      "Gandhi Nagar",
+      "Nandesari",
+      "Surat",
+      "Vapi",
+      "Vatva"
+    ],
+    "Haryana": [
+      "Ambala",
+      "Bahadurgarh",
+      "Ballabgarh",
+      "Bhiwani",
+      "Charkhi Dadri",
+      "Dharuhera",
+      "Faridabad",
+      "Fatehabad",
+      "Gurugram",
+      "Hisar",
+      "Jind",
+      "Kaithal",
+      "Karnal",
+      "Kurukshetra",
+      "Mandikhera",
+      "Manesar",
+      "Narnaul",
+      "Palwal",
+      "Panchkula",
+      "Panipat",
+      "Rohtak",
+      "Sirsa",
+      "Sonipat",
+      "Yamunanagar"
+    ],
+    "Himachal Pradesh": [
+      "Baddi"
+    ],
+    "Jammu and Kashmir": [
+      "Srinagar"
+    ],
+    "Jharkhand": [
+      "Dhanbad",
+      "Jorapokhar",
+      "Pathardih"
+    ],
+    "Karnataka": [
+      "Bagalkot",
+      "Belgaum",
+      "Bengaluru",
+      "Bidar",
+      "Chamarajanagar",
+      "Chikkaballapur",
+      "Chikkamagaluru",
+      "Davanagere",
+      "Dharwad",
+      "Gadag",
+      "Hassan",
+      "Haveri",
+      "Hubballi",
+      "Kalaburagi",
+      "Karwar",
+      "Kolar",
+      "Koppal",
+      "Madikeri",
+      "Mangalore",
+      "Mysuru",
+      "Raichur",
+      "Ramanagara",
+      "Shivamogga",
+      "Tumakuru",
+      "Udupi",
+      "Vijayapura",
+      "Yadgir"
+    ],
+    "Kerala": [
+      "Eloor",
+      "Ernakulam",
+      "Kannur",
+      "Kochi",
+      "Kollam",
+      "Kozhikode",
+      "Thiruvananthapuram",
+      "Thrissur"
+    ],
+    "Madhya Pradesh": [
+      "Bhopal",
+      "Damoh",
+      "Dewas",
+      "Gwalior",
+      "Indore",
+      "Jabalpur",
+      "Katni",
+      "Maihar",
+      "Mandideep",
+      "Pithampur",
+      "Ratlam",
+      "Sagar",
+      "Satna",
+      "Singrauli",
+      "Ujjain"
+    ],
+    "Maharashtra": [
+      "Ahmednagar",
+      "Akola",
+      "Amravati",
+      "Aurangabad",
+      "Badlapur",
+      "Belapur",
+      "Bhiwandi",
+      "Boisar",
+      "Chandrapur",
+      "Dhule",
+      "Jalgaon",
+      "Jalna",
+      "Kalyan",
+      "Kolhapur",
+      "Latur",
+      "Mahad",
+      "Malegaon",
+      "Mira Bhayandar",
+      "Mumbai",
+      "Nagpur",
+      "Nanded",
+      "Nashik",
+      "Navi Mumbai",
+      "Parbhani",
+      "Pimpri Chinchwad",
+      "Pune",
+      "Sangli",
+      "Solapur",
+      "Thane",
+      "Ulhasnagar",
+      "Virar"
+    ],
+    "Manipur": [
+      "Imphal"
+    ],
+    "Meghalaya": [
+      "Shillong"
+    ],
+    "Mizoram": [
+      "Aizawl"
+    ],
+    "Nagaland": [
+      "Kohima"
+    ],
+    "Odisha": [
+      "Angul",
+      "Balasore",
+      "Barbil",
+      "Baripada",
+      "Bhubaneswar",
+      "Bileipada",
+      "Brajrajnagar",
+      "Byasanagar",
+      "Cuttack",
+      "Keonjhar",
+      "Nayagarh",
+      "Rairangpur",
+      "Rourkela",
+      "Suakati",
+      "Talcher",
+      "Tensa"
+    ],
+    "Puducherry": [
+      "Puducherry"
+    ],
+    "Punjab": [
+      "Amritsar",
+      "Bathinda",
+      "Jalandhar",
+      "Khanna",
+      "Ludhiana",
+      "Mandi Gobindgarh",
+      "Patiala",
+      "Rupnagar"
+    ],
+    "Rajasthan": [
+      "Ajmer",
+      "Alwar",
+      "Banswara",
+      "Baran",
+      "Barmer",
+      "Bharatpur",
+      "Bhilwara",
+      "Bhiwadi",
+      "Bikaner",
+      "Bundi",
+      "Chittorgarh",
+      "Churu",
+      "Dausa",
+      "Dholpur",
+      "Dungarpur",
+      "Hanumangarh",
+      "Jaipur",
+      "Jaisalmer",
+      "Jalore",
+      "Jhalawar",
+      "Jhunjhunu",
+      "Jodhpur",
+      "Karauli",
+      "Kota",
+      "Nagaur",
+      "Pali",
+      "Pratapgarh",
+      "Rajsamand",
+      "Sawai Madhopur",
+      "Sikar",
+      "Sirohi",
+      "Sri Ganganagar",
+      "Tonk",
+      "Udaipur"
+    ],
+    "Sikkim": [
+      "Gangtok"
+    ],
+    "Tamil Nadu": [
+      "Ariyalur",
+      "Chengalpattu",
+      "Chennai",
+      "Coimbatore",
+      "Cuddalore",
+      "Dindigul",
+      "Gummidipoondi",
+      "Hosur",
+      "Kanchipuram",
+      "Ooty",
+      "Palkalaiperur",
+      "Ramanathapuram",
+      "Salem",
+      "Thoothukudi",
+      "Tiruchirappalli",
+      "Tiruppur",
+      "Vellore",
+      "Virudhunagar"
+    ],
+    "Telangana": [
+      "Hyderabad"
+    ],
+    "Tripura": [
+      "Agartala"
+    ],
+    "Uttar Pradesh": [
+      "Agra",
+      "Baghpat",
+      "Bareilly",
+      "Bulandshahr",
+      "Firozabad",
+      "Ghaziabad",
+      "Gorakhpur",
+      "Greater Noida",
+      "Hapur",
+      "Jhansi",
+      "Kanpur",
+      "Khurja",
+      "Lucknow",
+      "Meerut",
+      "Moradabad",
+      "Muzaffarnagar",
+      "NOIDA",
+      "Prayagraj",
+      "Varanasi",
+      "Vrindavan"
+    ],
+    "Uttarakhand": [
+      "Dehradun",
+      "Kashipur",
+      "Rishikesh"
+    ],
+    "West Bengal": [
+      "Asansol",
+      "Barrackpore",
+      "Durgapur",
+      "Haldia",
+      "Howrah",
+      "Kolkata",
+      "Siliguri"
+    ]
+  },
+  "split_dates": {
+    "train_start": "2022-04-01",
+    "train_end": "2024-05-26",
+    "val_start": "2024-05-27",
+    "val_end": "2024-11-11",
+    "test_start": "2024-11-12",
+    "test_end": "2025-04-30"
+  },
+  "baseline_metrics": {
+    "val": {
+      "mae": 32.6833,
+      "rmse": 43.5386,
+      "r2": 0.316
+    },
+    "test": {
+      "mae": 36.6203,
+      "rmse": 49.1228,
+      "r2": 0.4165
+    }
+  },
+  "nn_val_metrics": {
+    "mae": 25.0765,
+    "rmse": 38.1959,
+    "r2": 0.4735
+  },
+  "nn_test_metrics": {
+    "mae": 35.1129,
+    "rmse": 50.4059,
+    "r2": 0.3857
+  },
+  "selected_experiment": "exp_002_mlp_256_128_64",
+  "experiments": [
+    {
+      "name": "exp_001_mlp_128_64",
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "emb_dims": [
+        8,
+        24
+      ],
+      "dropout": 0.15,
+      "lr": 0.003,
+      "batch_size": 2048,
+      "epochs_configured": 15,
+      "best_epoch": 4,
+      "val_metrics": {
+        "mae": 26.4714,
+        "rmse": 37.7698,
+        "r2": 0.4852
+      }
+    },
+    {
+      "name": "exp_002_mlp_256_128_64",
+      "hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "emb_dims": [
+        8,
+        24
+      ],
+      "dropout": 0.2,
+      "lr": 0.002,
+      "batch_size": 2048,
+      "epochs_configured": 18,
+      "best_epoch": 6,
+      "val_metrics": {
+        "mae": 25.0765,
+        "rmse": 38.1959,
+        "r2": 0.4735
+      }
+    }
+  ],
+  "aqi_standard": {
+    "name": "India CPCB National Air Quality Index",
+    "categories": [
+      {
+        "name": "Good",
+        "min": 0.0,
+        "max": 50.0,
+        "color": "#009966",
+        "description": "Minimal health impact."
+      },
+      {
+        "name": "Satisfactory",
+        "min": 50.0,
+        "max": 100.0,
+        "color": "#FFDE33",
+        "description": "Minor breathing discomfort to sensitive people."
+      },
+      {
+        "name": "Moderate",
+        "min": 100.0,
+        "max": 200.0,
+        "color": "#FFDE33",
+        "description": "Breathing discomfort to people with lung or heart disease."
+      },
+      {
+        "name": "Poor",
+        "min": 200.0,
+        "max": 300.0,
+        "color": "#FF9933",
+        "description": "Breathing discomfort to most people on prolonged exposure."
+      },
+      {
+        "name": "Very Poor",
+        "min": 300.0,
+        "max": 400.0,
+        "color": "#CC0033",
+        "description": "Respiratory illness on prolonged exposure."
+      },
+      {
+        "name": "Severe",
+        "min": 400.0,
+        "max": 500.0,
+        "color": "#7E0023",
+        "description": "Affects healthy people and seriously impacts those with existing diseases."
+      }
+    ]
+  }
+}

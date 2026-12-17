@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: aqi-prediction-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

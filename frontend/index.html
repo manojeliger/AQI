@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQI Prediction Dashboard — Neural Network</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Air Quality Index (AQI) Predictor</h1>
+        <p class="subtitle">PyTorch Neural Network estimation based on India CPCB monitoring data</p>
+      </div>
+      <div class="health-pill" id="health-status" aria-live="polite">
+        <span class="status-dot" id="health-dot"></span>
+        <span id="health-text">Checking API...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="global-error" class="alert alert-error hidden" role="alert"></div>
+
+    <section class="prediction-grid" aria-label="Single AQI Prediction">
+      <!-- Input Form Card -->
+      <article class="card form-card">
+        <div class="tab-bar" role="tablist" aria-label="Prediction Input Mode">
+          <button
+            type="button"
+            role="tab"
+            id="tab-city"
+            class="tab-btn active"
+            aria-selected="true"
+            aria-controls="panel-city"
+          >
+            City Lookup (Live API)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-manual"
+            class="tab-btn"
+            aria-selected="false"
+            aria-controls="panel-manual"
+          >
+            Manual Inputs
+          </button>
+        </div>
+
+        <!-- Tab 1: City-only Live API -->
+        <div id="panel-city" role="tabpanel" aria-labelledby="tab-city">
+          <h2 class="card-title">Predict by City Name</h2>
+          <p class="supporting-text">
+            Enter your city name. We fetch live pollutant measurements from Open-Meteo and pass them to the Neural Network.
+          </p>
+
+          <form id="city-form" class="stacked-form" novalidate>
+            <div class="form-group">
+              <label for="input-city">City Name</label>
+              <input
+                type="text"
+                id="input-city"
+                name="city"
+                placeholder="e.g. Mumbai, Delhi, Bengaluru, Pune"
+                required
+              />
+              <span class="field-error" id="error-city"></span>
+            </div>
+
+            <div class="quick-cities">
+              <span class="supporting-text">Try:</span>
+              <button type="button" class="chip-btn" data-city="Delhi">Delhi</button>
+              <button type="button" class="chip-btn" data-city="Mumbai">Mumbai</button>
+              <button type="button" class="chip-btn" data-city="Bengaluru">Bengaluru</button>
+              <button type="button" class="chip-btn" data-city="Pune">Pune</button>
+            </div>
+
+            <button type="submit" id="city-predict-btn" class="btn btn-primary btn-full">
+              <span class="btn-label">Get Live AQI Prediction</span>
+              <span class="spinner hidden" id="city-spinner" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 2: Manual Pollutant & Station Inputs -->
+        <div id="panel-manual" role="tabpanel" aria-labelledby="tab-manual" class="hidden">
+          <h2 class="card-title">Manual Pollutant &amp; Station Inputs</h2>
+          <p class="supporting-text">Enter observation details directly to estimate the numerical AQI.</p>
+
+          <form id="predict-form" class="stacked-form" novalidate>
+          <div class="form-group">
+            <label for="input-date">Observation Date</label>
+            <input type="date" id="input-date" name="date" value="2025-04-30" required />
+            <span class="field-error" id="error-date"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-state">State</label>
+              <select id="input-state" name="state" required>
+                <option value="">Loading states...</option>
+              </select>
+              <span class="field-error" id="error-state"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-area">Area / City</label>
+              <select id="input-area" name="area" required>
+                <option value="">Select state first...</option>
+              </select>
+              <span class="field-error" id="error-area"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-stations">Number of Monitoring Stations</label>
+            <input
+              type="number"
+              id="input-stations"
+              name="number_of_monitoring_stations"
+              min="1"
+              max="200"
+              step="1"
+              value="2"
+              required
+            />
+            <span class="supporting-text">Active stations in the area (1–200).</span>
+            <span class="field-error" id="error-stations"></span>
+          </div>
+
+          <fieldset class="form-group pollutant-fieldset">
+            <legend>Prominent Pollutants</legend>
+            <p class="supporting-text">Select one or more dominant pollutants recorded.</p>
+            <div class="pollutant-grid" id="pollutant-options">
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="PM2.5" /> <span>PM2.5</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="PM10" checked /> <span>PM10</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="O3" /> <span>O3</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="NO2" /> <span>NO2</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="SO2" /> <span>SO2</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="CO" /> <span>CO</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="NH3" /> <span>NH3</span></label>
+              <label class="pollutant-chip"><input type="checkbox" name="pollutants" value="SO3" /> <span>SO3</span></label>
+            </div>
+            <span class="field-error" id="error-pollutants"></span>
+          </fieldset>
+
+          <button type="submit" id="predict-btn" class="btn btn-primary btn-full">
+            <span class="btn-label">Predict AQI</span>
+            <span class="spinner hidden" id="predict-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        </div>
+      </article>
+
+      <!-- AQI Result Card -->
+      <article class="card result-card" aria-live="polite">
+        <h2 class="card-title">Predicted AQI Result</h2>
+
+        <div id="result-placeholder" class="result-placeholder">
+          <p>Submit pollutant and location inputs to view the Neural Network AQI prediction and severity classification.</p>
+        </div>
+
+        <div id="result-content" class="result-content hidden">
+          <div class="gauge-wrapper">
+            <svg class="aqi-gauge" viewBox="0 0 220 130" role="img" aria-label="AQI Severity Gauge">
+              <path
+                class="gauge-track"
+                d="M 20 110 A 90 90 0 0 1 200 110"
+                fill="none"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+              <path
+                id="gauge-arc"
+                class="gauge-fill"
+                d="M 20 110 A 90 90 0 0 1 200 110"
+                fill="none"
+                stroke-width="16"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="gauge-value-box">
+              <span id="result-aqi-value" class="aqi-number">--</span>
+              <span class="aqi-unit">Estimated AQI</span>
+            </div>
+          </div>
+
+          <div class="severity-row">
+            <span id="result-category-badge" class="severity-badge">--</span>
+          </div>
+
+          <p id="result-implication" class="result-explanation"></p>
+
+          <div id="live-pollutants-box" class="live-pollutants-box hidden">
+            <div class="live-location-header">
+              <strong id="live-location-name"></strong>
+              <span id="live-prominent-tag" class="supporting-text"></span>
+            </div>
+            <div class="live-pollutants-grid" id="live-pollutants-grid"></div>
+          </div>
+
+          <div class="result-meta">
+            <span>Model Version: <strong id="result-model-version">--</strong></span>
+            <span>Standard: <strong>India CPCB</strong></span>
+          </div>
+
+          <p class="result-disclaimer">
+            Estimate generated by a machine learning model. Not an official government AQI reading.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Batch CSV Upload Section -->
+    <section class="card batch-section" aria-label="Batch CSV Prediction">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Batch CSV Prediction</h2>
+          <p class="supporting-text">
+            Upload a CSV with columns: <code>date</code>, <code>state</code>, <code>area</code>,
+            <code>number_of_monitoring_stations</code>, <code>prominent_pollutants</code>.
+          </p>
+        </div>
+        <button type="button" id="download-sample-btn" class="btn btn-secondary">
+          Download Sample CSV
+        </button>
+      </div>
+
+      <form id="batch-form" class="batch-controls" novalidate>
+        <div class="file-input-wrap">
+          <label for="csv-file-input" class="sr-only">Choose CSV file</label>
+          <input type="file" id="csv-file-input" accept=".csv" required />
+        </div>
+        <button type="submit" id="batch-btn" class="btn btn-primary">
+          <span class="btn-label">Run Batch Prediction</span>
+          <span class="spinner hidden" id="batch-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div id="batch-error" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="batch-results-container" class="hidden">
+        <div class="batch-summary-bar">
+          <div class="summary-stats" id="batch-summary-stats"></div>
+          <button type="button" id="download-results-btn" class="btn btn-secondary">
+            Download Results CSV
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>State</th>
+                <th>Area</th>
+                <th>Stations</th>
+                <th>Pollutants</th>
+                <th>Predicted AQI</th>
+                <th>Category / Status</th>
+              </tr>
+            </thead>
+            <tbody id="batch-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Information Section -->
+    <section class="card model-info-section" aria-label="Model Information">
+      <h2 class="section-title">Model &amp; Evaluation Information</h2>
+      <div class="info-grid" id="model-info-grid">
+        <div class="info-box">
+          <h3>Architecture</h3>
+          <p id="info-arch">Loading...</p>
+        </div>
+        <div class="info-box">
+          <h3>Neural Network (Test Set)</h3>
+          <p id="info-nn-metrics">Loading...</p>
+        </div>
+        <div class="info-box">
+          <h3>Ridge Baseline (Test Set)</h3>
+          <p id="info-baseline-metrics">Loading...</p>
+        </div>
+        <div class="info-box">
+          <h3>Chronological Split</h3>
+          <p id="info-split-dates">Loading...</p>
+        </div>
+      </div>
+
+      <div class="cpcb-legend">
+        <h3>India CPCB AQI Severity Scale</h3>
+        <div class="legend-items">
+          <span class="legend-pill" style="--pill-color: #009966;">Good (0–50)</span>
+          <span class="legend-pill legend-dark-text" style="--pill-color: #FFDE33;">Satisfactory (51–100)</span>
+          <span class="legend-pill legend-dark-text" style="--pill-color: #FFDE33;">Moderate (101–200)</span>
+          <span class="legend-pill legend-dark-text" style="--pill-color: #FF9933;">Poor (201–300)</span>
+          <span class="legend-pill" style="--pill-color: #CC0033;">Very Poor (301–400)</span>
+          <span class="legend-pill" style="--pill-color: #7E0023;">Severe (401–500)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Disclaimer: All AQI values and categories shown on this dashboard are Neural Network estimates
+        trained on historical Kaggle CPCB data and should not be treated as official government air quality advisories.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
